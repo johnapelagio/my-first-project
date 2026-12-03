@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="A neon arcade falling-block puzzle game.">
+  <title>Neon Stack — Falling Block Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Stack home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>NEON<span class="brand-accent">STACK</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="status-pill"><span class="status-dot"></span> ARCADE MODE</span>
+        <button class="icon-button" id="mute-button" type="button" aria-label="Mute sound" title="Toggle sound">
+          <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12Zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18Z"/></svg>
+          <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm11.59 3 2.7 2.7-1.42 1.42-2.7-2.7-2.7 2.7-1.42-1.42 2.7-2.7-2.7-2.7 1.42-1.42 2.7 2.7 2.7-2.7 1.42 1.42-2.7 2.7Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">THE CLASSIC, REWIRED</p>
+        <h1>Drop in.<br><span>Light it up.</span></h1>
+      </div>
+      <p class="intro-copy">Stack the shapes. Clear the lines.<br>How long can you keep the glow alive?</p>
+    </section>
+
+    <section class="game-layout" aria-label="Neon Stack game">
+      <aside class="side-column side-left" aria-label="Game statistics">
+        <section class="panel score-panel">
+          <p class="panel-label">SCORE</p>
+          <p class="score-value" id="score">0</p>
+          <div class="panel-divider"></div>
+          <div class="stat-row"><span>BEST</span><strong id="high-score">0</strong></div>
+        </section>
+        <section class="panel compact-stats">
+          <div class="stat-block"><p class="panel-label">LEVEL</p><strong id="level">01</strong></div>
+          <div class="stat-block"><p class="panel-label">LINES</p><strong id="lines">0</strong></div>
+        </section>
+        <section class="panel next-panel">
+          <p class="panel-label">UP NEXT</p>
+          <div class="preview-wrap"><canvas id="next-canvas" width="160" height="120" aria-label="Next block preview"></canvas></div>
+          <p class="next-hint">PLAN YOUR NEXT MOVE</p>
+        </section>
+      </aside>
+
+      <div class="board-column">
+        <div class="board-frame">
+          <div class="board-topline"><span>SECTOR 01</span><span id="game-status"><i class="mini-dot"></i> READY</span></div>
+          <div class="board-wrap">
+            <canvas id="game-canvas" width="300" height="600" aria-label="Tetris game board" role="img"></canvas>
+            <div class="overlay" id="game-overlay">
+              <div class="overlay-card">
+                <div class="overlay-icon" id="overlay-icon">✦</div>
+                <p class="eyebrow" id="overlay-eyebrow">READY WHEN YOU ARE</p>
+                <h2 id="overlay-title">Take the<br><span>first drop.</span></h2>
+                <p id="overlay-copy">Build clean lines and chase your high score.</p>
+                <button class="button button-primary overlay-start" id="overlay-start" type="button">START GAME <span>→</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="board-bottomline"><span>10 × 20 GRID</span><span>BUILT FOR THE FLOW</span></div>
+        </div>
+        <div class="mobile-controls" aria-label="Touch game controls">
+          <div class="control-cluster movement-cluster">
+            <button class="touch-button" data-action="left" type="button" aria-label="Move left">←</button>
+            <button class="touch-button" data-action="down" type="button" aria-label="Move down">↓</button>
+            <button class="touch-button" data-action="right" type="button" aria-label="Move right">→</button>
+          </div>
+          <div class="control-cluster action-cluster">
+            <button class="touch-button rotate-button" data-action="rotate" type="button" aria-label="Rotate block">↻</button>
+            <button class="touch-button drop-button" data-action="drop" type="button" aria-label="Hard drop">DROP</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-column side-right" aria-label="Game controls">
+        <section class="panel controls-panel">
+          <p class="panel-label">CONTROLS</p>
+          <div class="key-row"><span class="keycap">←</span><span class="keycap">→</span><span>MOVE</span></div>
+          <div class="key-row"><span class="keycap">↓</span><span>SOFT DROP</span></div>
+          <div class="key-row"><span class="keycap">↑</span><span>ROTATE</span></div>
+          <div class="key-row"><span class="keycap key-wide">SPACE</span><span>HARD DROP</span></div>
+          <div class="key-row"><span class="keycap key-wide">P</span><span>PAUSE</span></div>
+        </section>
+        <section class="panel action-panel">
+          <p class="panel-label">GAME MENU</p>
+          <button class="button button-primary" id="start-button" type="button">START GAME <span>→</span></button>
+          <button class="button button-secondary" id="pause-button" type="button" disabled>PAUSE <span>Ⅱ</span></button>
+          <button class="button button-quiet" id="restart-button" type="button">RESTART <span>↻</span></button>
+        </section>
+        <p class="tiny-note"><span>✦</span> Every line is a fresh start.</p>
+      </aside>
+    </section>
+    <footer class="footer"><span>NEON STACK <span class="footer-separator">/</span> ENDLESS ARCADE</span><span>YOUR NEXT HIGH SCORE IS ONE DROP AWAY</span></footer>
+  </main>
+</body>
+</html>
